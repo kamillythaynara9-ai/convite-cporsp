@@ -8,6 +8,7 @@
 <style>
   :root { --creme: #f2ecd8; --dourado: #b39a62; --fundo: #13261f; }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
     margin: 0;
     min-height: 100svh;
@@ -16,80 +17,181 @@
     color: var(--creme);
     font-family: "Cormorant Garamond", Georgia, serif;
   }
-  main { max-width: 1100px; margin: 0 auto; padding: 40px 16px 56px; }
+  main { max-width: 1100px; margin: 0 auto; padding: 40px 16px 64px; }
   h1 {
-    margin: 0 0 32px;
+    margin: 0 0 8px;
     text-align: center;
     font-weight: 600;
     font-size: 18px;
     letter-spacing: .22em;
     text-transform: uppercase;
   }
-  .grade {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 32px;
+  .dica { margin: 0 0 40px; text-align: center; font-size: 18px; color: rgba(242, 236, 216, .75); }
+  .opcao { margin: 0 0 56px; }
+  .opcao-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
+  .nome { margin: 0; font-weight: 600; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; }
+  .nota { margin: 2px 0 0; font-size: 18px; color: rgba(242, 236, 216, .75); }
+  .abrir {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(179, 154, 98, .7);
+    color: var(--creme);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
   }
-  a { color: inherit; text-decoration: none; display: block; }
-  img {
+  .paginas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .pagina { margin: 0; }
+  .pagina button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .pagina img {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 1240 / 1748;
+    object-fit: cover;
     border-radius: 3px;
-    box-shadow: 0 30px 60px -20px rgba(4, 12, 9, .85), 0 10px 20px -10px rgba(4, 12, 9, .6);
+    box-shadow: 0 20px 40px -18px rgba(4, 12, 9, .85), 0 6px 14px -8px rgba(4, 12, 9, .6);
   }
-  .nome {
-    margin-top: 16px;
-    text-align: center;
-    font-weight: 600;
-    font-size: 15px;
-    letter-spacing: .18em;
-    text-transform: uppercase;
+  .pagina figcaption { margin-top: 8px; text-align: center; font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: rgba(242, 236, 216, .8); }
+  .pagina button:focus-visible img, .abrir:focus-visible { outline: 2px solid var(--dourado); outline-offset: 4px; }
+
+  /* Página ampliada */
+  .visor {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 12px max(16px, env(safe-area-inset-bottom));
+    background: rgba(8, 18, 14, .94);
   }
-  .nota { margin-top: 4px; text-align: center; font-size: 17px; color: rgba(242, 236, 216, .75); }
-  a:focus-visible img { outline: 2px solid var(--dourado); outline-offset: 4px; }
+  .visor img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100svh - 120px);
+    border-radius: 3px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, .6);
+  }
+  .visor-barra { display: flex; align-items: center; gap: 16px; }
+  .visor-barra button {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--creme);
+    color: var(--fundo);
+    cursor: pointer;
+  }
+  .visor-barra svg { width: 22px; height: 22px; }
+  .visor-legenda { min-width: 150px; text-align: center; font-size: 16px; letter-spacing: .12em; text-transform: uppercase; }
+  .visor-fechar { position: absolute; top: 12px; right: 12px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Convite CPOR/SP · Opções de convite</h1>
-  <div class="grade">
-    <a href="index.html">
-      <img src="assets/convite-1.jpg" alt="Capa da opção 1" loading="lazy">
-      <div class="nome">Opção 1</div>
-      <div class="nota">Brasão ao centro, selo de cera embaixo</div>
-    </a>
-    <a href="capa-2.html">
-      <img src="assets/convite-1b.jpg" alt="Capa da opção 2" loading="lazy">
-      <div class="nome">Opção 2</div>
-      <div class="nota">Brasão como selo</div>
-    </a>
-    <a href="capa-3.html">
-      <img src="assets/convite-1c.jpg" alt="Capa da opção 3" loading="lazy">
-      <div class="nome">Opção 3</div>
-      <div class="nota">Selo de cera no alto, brasão embaixo</div>
-    </a>
-    <a href="opcao-4.html">
-      <img src="assets/opcao-4/capa.jpg" alt="Capa da opção 4" loading="lazy">
-      <div class="nome">Opção 4</div>
-      <div class="nota">Brasão como selo · verso estampado</div>
-    </a>
-    <a href="opcao-5.html">
-      <img src="assets/opcao-5/capa.jpg" alt="Capa da opção 5" loading="lazy">
-      <div class="nome">Opção 5</div>
-      <div class="nota">Selo de cera no alto, brasão embaixo · verso estampado</div>
-    </a>
-    <a href="opcao-6.html">
-      <img src="assets/opcao-6/capa.jpg" alt="Capa da opção 6" loading="lazy">
-      <div class="nome">Opção 6</div>
-      <div class="nota">Brasão como selo · verso com foto do quartel</div>
-    </a>
-    <a href="opcao-7.html">
-      <img src="assets/opcao-7/capa.jpg" alt="Capa da opção 7" loading="lazy">
-      <div class="nome">Opção 7</div>
-      <div class="nota">Selo de cera no alto, brasão embaixo · verso com foto do quartel</div>
-    </a>
-  </div>
+  <p class="dica">Toque em uma página para ver de perto</p>
+  <div id="opcoes"></div>
 </main>
+
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Página ampliada" hidden>
+  <div class="visor-barra visor-fechar">
+    <button type="button" id="fechar" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <img id="visor-img" src="" alt="">
+  <div class="visor-barra">
+    <button type="button" id="anterior" aria-label="Página anterior">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <span class="visor-legenda" id="visor-legenda"></span>
+    <button type="button" id="proxima" aria-label="Próxima página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  // Cada opção: página interativa, nota e as três páginas (capa, frente, verso)
+  const OPCOES = [
+    ["index.html", "Brasão ao centro, selo de cera embaixo", "assets/convite-1.jpg", "assets/convite-2.jpg", "assets/convite-3.jpg"],
+    ["capa-2.html", "Brasão como selo", "assets/convite-1b.jpg", "assets/convite-2.jpg", "assets/convite-3.jpg"],
+    ["capa-3.html", "Selo de cera no alto, brasão embaixo", "assets/convite-1c.jpg", "assets/convite-2.jpg", "assets/convite-3.jpg"],
+    ["opcao-4.html", "Brasão como selo · verso estampado", "assets/opcao-4/capa.jpg", "assets/opcao-4/frente.jpg", "assets/opcao-4/verso.jpg"],
+    ["opcao-5.html", "Selo de cera no alto, brasão embaixo · verso estampado", "assets/opcao-5/capa.jpg", "assets/opcao-5/frente.jpg", "assets/opcao-5/verso.jpg"],
+    ["opcao-6.html", "Brasão como selo · verso com foto do quartel", "assets/opcao-6/capa.jpg", "assets/opcao-6/frente.jpg", "assets/opcao-6/verso.jpg"],
+    ["opcao-7.html", "Selo de cera no alto, brasão embaixo · verso com foto do quartel", "assets/opcao-7/capa.jpg", "assets/opcao-7/frente.jpg", "assets/opcao-7/verso.jpg"]
+  ];
+  const NOMES = ["Capa", "Frente", "Verso"];
+
+  const lista = document.getElementById("opcoes");
+  lista.innerHTML = OPCOES.map(([pagina, nota, ...imgs], i) => `
+    <section class="opcao" aria-labelledby="opcao-${i + 1}">
+      <div class="opcao-topo">
+        <div>
+          <h2 class="nome" id="opcao-${i + 1}">Opção ${i + 1}</h2>
+          <p class="nota">${nota}</p>
+        </div>
+        <a class="abrir" href="${pagina}">Abrir convite</a>
+      </div>
+      <div class="paginas">
+        ${imgs.map((src, k) => `
+          <figure class="pagina">
+            <button type="button" data-o="${i}" data-p="${k}" aria-label="Ampliar ${NOMES[k].toLowerCase()} da opção ${i + 1}">
+              <img src="${src}" alt="" width="1240" height="1748" loading="lazy">
+            </button>
+            <figcaption>${NOMES[k]}</figcaption>
+          </figure>`).join("")}
+      </div>
+    </section>`).join("");
+
+  const visor = document.getElementById("visor"), img = document.getElementById("visor-img"), legenda = document.getElementById("visor-legenda");
+  let o = 0, p = 0, origem = null;
+  function mostrar() {
+    img.src = OPCOES[o][2 + p];
+    img.alt = NOMES[p] + " da opção " + (o + 1);
+    legenda.textContent = "Opção " + (o + 1) + " · " + NOMES[p];
+  }
+  lista.addEventListener("click", e => {
+    const b = e.target.closest("button[data-o]");
+    if (!b) return;
+    origem = b; o = +b.dataset.o; p = +b.dataset.p;
+    mostrar(); visor.hidden = false; document.body.style.overflow = "hidden";
+    document.getElementById("fechar").focus();
+  });
+  function fechar() { visor.hidden = true; document.body.style.overflow = ""; if (origem) origem.focus(); }
+  const passar = d => { p = (p + d + 3) % 3; mostrar(); };
+  document.getElementById("fechar").addEventListener("click", fechar);
+  document.getElementById("anterior").addEventListener("click", () => passar(-1));
+  document.getElementById("proxima").addEventListener("click", () => passar(1));
+  visor.addEventListener("click", e => { if (e.target === visor) fechar(); });
+  document.addEventListener("keydown", e => {
+    if (visor.hidden) return;
+    if (e.key === "Escape") fechar();
+    if (e.key === "ArrowLeft") passar(-1);
+    if (e.key === "ArrowRight") passar(1);
+  });
+  let x0 = null;
+  visor.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  visor.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) passar(dx < 0 ? 1 : -1);
+  });
+</script>
 </body>
 </html>
