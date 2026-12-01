@@ -69,97 +69,105 @@
   </section>
 
   <!-- 2. O convite (texto oficial) -->
-  <section class="pg pg-creme pagina" id="convite" aria-labelledby="convite-titulo">
-    <div class="convite-texto">
+  <section class="pg pg-damasco pagina" id="convite" aria-labelledby="convite-titulo">
+    <div class="convite-texto papel revela">
+      <img class="papel-brasao" src="brasao.png" alt="" width="416" height="416">
       <h2 id="convite-titulo" class="caligrafia">Convite</h2>
       <p>O Diretor de Educação Superior Militar, <b>General de Divisão Eduardo da VEIGA Cabral</b>, tem a honra de convidar o(a) Senhor(a) e digníssima família para a</p>
       <p class="convite-evento">Solenidade de Passagem de Comando</p>
       <p>do Centro de Preparação de Oficiais da Reserva de São Paulo (CPOR/SP), do <b>Coronel Frederico Vieira CABRAL Mendes</b> ao <b>Tenente Coronel Daniel RAMOS LEMOS</b>.</p>
     </div>
-    <button type="button" class="proxima sobre-creme" data-para="passagem" aria-label="Ir para a próxima página">
+    <button type="button" class="proxima sobre-verde" data-para="passagem" aria-label="Ir para a próxima página">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
     </button>
   </section>
 
   <!-- 3. A passagem: quem entrega e quem assume -->
-  <section class="pg pg-verde pagina" id="passagem" aria-labelledby="passagem-titulo">
-    <h2 id="passagem-titulo" class="sobrescrito claro">Passagem de Comando</h2>
-    <div class="dupla">
-      <div class="oficial">
+  <section class="pg pg-creme pagina" id="passagem" aria-labelledby="passagem-titulo">
+    <h2 id="passagem-titulo" class="sobrescrito">Passagem de Comando</h2>
+    <div class="dupla revela">
+      <div class="oficial papel">
         <span class="oficial-acao">Entrega o comando</span>
         <span class="oficial-posto">Coronel</span>
         <span class="oficial-nome">Frederico Vieira <b>CABRAL</b> Mendes</span>
       </div>
       <img class="dupla-selo" src="selo-cera.png" alt="" width="229" height="235" loading="lazy">
-      <div class="oficial">
+      <div class="oficial papel">
         <span class="oficial-acao">Assume o comando</span>
         <span class="oficial-posto">Tenente Coronel</span>
         <span class="oficial-nome">Daniel <b>RAMOS LEMOS</b></span>
       </div>
     </div>
-    <button type="button" class="proxima sobre-verde" data-para="programacao" aria-label="Ir para a próxima página">
+    <button type="button" class="proxima sobre-creme" data-para="programacao" aria-label="Ir para a próxima página">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
     </button>
   </section>
 
   <!-- 4. Programação e traje -->
-  <section class="pg pg-creme pagina" id="programacao" aria-labelledby="programacao-titulo">
-    <p class="sobrescrito">Quinta-feira</p>
-    <h2 id="programacao-titulo" class="placa escura">14 de janeiro de 2027</h2>
+  <section class="pg pg-papel pagina" id="programacao" aria-labelledby="programacao-titulo">
+    <p class="sobrescrito claro">Quinta-feira</p>
+    <h2 id="programacao-titulo" class="placa">14 de janeiro de 2027</h2>
+    <div class="papel programa revela">
     <ol class="momentos" id="momentos"></ol>
     <div class="traje">
       <h3 class="caligrafia traje-titulo">Traje</h3>
       <dl class="traje-lista" id="traje"></dl>
     </div>
-    <button type="button" class="proxima sobre-creme" data-para="contagem" aria-label="Ir para a próxima página">
+    </div>
+    <button type="button" class="proxima sobre-verde" data-para="contagem" aria-label="Ir para a próxima página">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
     </button>
   </section>
 
   <!-- 5. Contagem regressiva -->
-  <section class="pg pg-verde pagina" id="contagem" aria-labelledby="contagem-titulo">
-    <h2 id="contagem-titulo" class="sobrescrito claro">Faltam para a Passagem de Comando</h2>
-    <p class="relogio" id="relogio" role="timer" aria-live="off">
+  <section class="pg pg-creme pagina" id="contagem" aria-labelledby="contagem-titulo">
+    <h2 id="contagem-titulo" class="sobrescrito">Faltam para a Passagem de Comando</h2>
+    <p class="relogio revela" id="relogio" role="timer" aria-live="off">
       <span class="relogio-un"><b id="dias">00</b><small>dias</small></span>
       <span class="relogio-un"><b id="horas">00</b><small>horas</small></span>
       <span class="relogio-un"><b id="minutos">00</b><small>min</small></span>
       <span class="relogio-un"><b id="segundos">00</b><small>seg</small></span>
     </p>
     <p class="relogio-fim" id="relogio-fim" hidden></p>
-    <button type="button" class="proxima sobre-verde" data-para="comandantes" aria-label="Ir para a próxima página">
+    <button type="button" class="proxima sobre-creme" data-para="comandantes" aria-label="Ir para a próxima página">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
     </button>
   </section>
 
   <!-- 6. Antigos Comandantes -->
-  <section class="pg pg-creme pagina" id="comandantes" aria-labelledby="comandantes-titulo">
-    <h2 id="comandantes-titulo" class="caligrafia">Antigos Comandantes</h2>
+  <section class="pg pg-papel pagina" id="comandantes" aria-labelledby="comandantes-titulo">
+    <h2 id="comandantes-titulo" class="caligrafia clara">Antigos Comandantes</h2>
     <p class="nota">O retrato do Comandante Sucedido será inaugurado às 18h30 e passará a integrar a galeria</p>
-    <div class="faixa-retratos" id="faixa-retratos" aria-hidden="true"></div>
-    <button type="button" class="botao-verde" id="ver-galeria">Ver a galeria</button>
-    <button type="button" class="proxima sobre-creme" data-para="local" aria-label="Ir para a próxima página">
+    <div class="faixa-retratos revela" aria-hidden="true">
+      <div class="faixa-fotos" id="faixa-retratos"></div>
+      <div class="retrato-coberto"><img src="selo-cera.png" alt="" width="229" height="235" loading="lazy"></div>
+    </div>
+    <button type="button" class="botao-claro" id="ver-galeria">Ver a galeria</button>
+    <button type="button" class="proxima sobre-verde" data-para="local" aria-label="Ir para a próxima página">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
     </button>
   </section>
 
   <!-- 7. Local -->
-  <section class="pg pg-verde pagina" id="local" aria-labelledby="local-titulo">
-    <h2 id="local-titulo" class="sobrescrito claro">Local</h2>
+  <section class="pg pg-creme pagina" id="local" aria-labelledby="local-titulo">
+    <h2 id="local-titulo" class="sobrescrito">Local</h2>
     <p class="endereco" id="endereco"></p>
-    <a class="mapa" data-link="maps" href="#" target="_blank" rel="noopener" aria-label="Abrir o endereço do CPOR/SP no Google Maps">
+    <a class="mapa revela" data-link="maps" href="#" target="_blank" rel="noopener" aria-label="Abrir o endereço do CPOR/SP no Google Maps">
       <img src="mapa.png" alt="Mapa com a localização do CPOR/SP na Rua Alfredo Pujol, 681" width="528" height="393" loading="lazy">
+      <img class="mapa-selo" src="selo-postal.png" alt="" width="207" height="164" loading="lazy">
     </a>
     <p class="mapa-links">
       <a data-link="maps" href="#" target="_blank" rel="noopener">Google Maps</a>
       <a data-link="waze" href="#" target="_blank" rel="noopener">Waze</a>
     </p>
-    <button type="button" class="proxima sobre-verde" data-para="confirmar" aria-label="Ir para a próxima página">
+    <button type="button" class="proxima sobre-creme" data-para="confirmar" aria-label="Ir para a próxima página">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
     </button>
   </section>
 
   <!-- 8. Confirmação de presença -->
-  <section class="pg pg-creme pagina" id="confirmar" aria-labelledby="confirmar-titulo">
+  <section class="pg pg-damasco pagina" id="confirmar" aria-labelledby="confirmar-titulo">
+    <div class="papel resposta revela">
     <img class="confirmar-selo" src="selo-cera.png" alt="" width="229" height="235" loading="lazy">
     <p class="sobrescrito">Confirmação de presença</p>
     <h2 id="confirmar-titulo" class="placa escura">Até 8 de janeiro</h2>
@@ -169,7 +177,8 @@
       <a data-link="whatsapp" href="#" target="_blank" rel="noopener" id="whatsapp-texto"></a>
       <a data-link="email" href="#" id="email-texto"></a>
     </p>
-    <footer class="rodape">
+    </div>
+    <footer class="rodape claro">
       <img src="brasao.png" alt="" width="40" height="40" loading="lazy">
       <p>Centro de Preparação de Oficiais da Reserva de São Paulo</p>
     </footer>

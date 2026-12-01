@@ -202,6 +202,13 @@ const CONVITE = {
     if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
   });
 
+  /* ---------- Entrada suave das partes de cada página ---------- */
+  const alvos = $$(".revela");
+  if ("IntersectionObserver" in window && !calmo) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); } }), { threshold: .2 });
+    alvos.forEach(a => io.observe(a));
+  } else { alvos.forEach(a => a.classList.add("visivel")); }
+
   /* ---------- Selo da confirmação: só quando se chega à última página ---------- */
   const conf = $("#confirmar");
   if ("IntersectionObserver" in window) {

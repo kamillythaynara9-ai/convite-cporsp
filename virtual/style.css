@@ -575,3 +575,124 @@ a { color: inherit; }
 .oficial-posto { font: 500 clamp(17px, 4.6vw, 22px)/1.3 var(--f-placa); letter-spacing: .06em; }
 .relogio-fim { font: 600 clamp(30px, 9vw, 48px)/1.1 var(--f-placa); }
 .proxima { animation: none; }
+
+/* =========================================================
+   Acabamento: os materiais da própria arte (papel verde, damasco,
+   papel creme com filete dourado e selos), sem excesso.
+   ========================================================= */
+.pg-papel { background: url("papel-verde-alto.jpg") center / cover; color: var(--creme); }
+.pg-damasco {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(15, 33, 26, .35), rgba(15, 33, 26, .8) 85%),
+    url("faixa-damasco.jpg") center top / 335px auto repeat;
+  color: var(--creme);
+}
+/* papel creme com filete dourado duplo, como o cartão impresso */
+.papel {
+  position: relative;
+  background: var(--creme-claro) var(--granulado);
+  color: var(--tinta);
+  border-radius: 3px;
+  box-shadow: 0 2px 4px rgba(6, 14, 10, .25), 0 26px 50px -22px rgba(6, 14, 10, .8);
+}
+.papel::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(138, 109, 62, .55);
+  box-shadow: inset 0 0 0 3px var(--creme-claro), inset 0 0 0 4px rgba(138, 109, 62, .3);
+  pointer-events: none;
+}
+
+/* 2. Convite */
+.convite-texto.papel { width: min(100%, 560px); padding: clamp(26px, 5svh, 48px) clamp(22px, 6vw, 44px) clamp(24px, 4.5svh, 40px); }
+.papel-brasao { width: clamp(44px, 8svh, 64px); margin: 0 auto 6px; }
+.convite-texto .caligrafia { font-size: clamp(24px, min(7vw, 4.2svh), 40px); margin-bottom: 10px; }
+.convite-texto p { font-size: clamp(16px, min(4.5vw, 2.7svh), 22px); }
+
+/* 3. Passagem */
+.pg-creme .sobrescrito { color: var(--ouro-escuro); }
+.oficial.papel { width: min(100%, 340px); padding: clamp(18px, 3.6svh, 28px) 18px; }
+.oficial.papel .oficial-acao { color: var(--ouro-escuro); }
+.oficial.papel .oficial-posto { color: var(--verde); }
+.oficial.papel .oficial-nome { color: var(--tinta); }
+.dupla { gap: 0; }
+.dupla-selo { position: relative; z-index: 1; margin: -14px 0; }
+
+/* 4. Programação */
+.pg-papel .placa { color: var(--creme); }
+.papel.programa { width: min(100%, 480px); margin-top: clamp(12px, 3svh, 26px); padding: clamp(14px, 3svh, 26px) clamp(20px, 6vw, 34px); }
+.papel.programa .momentos { margin-top: 0; }
+.papel.programa .traje { margin-top: clamp(8px, 2.4svh, 20px); }
+
+/* 5. Contagem: painel com filete dourado */
+#contagem .relogio {
+  padding: clamp(20px, 4svh, 34px) clamp(14px, 5vw, 40px);
+  border: 1px solid rgba(138, 109, 62, .55);
+  box-shadow: inset 0 0 0 4px var(--creme), inset 0 0 0 5px rgba(138, 109, 62, .3);
+}
+#contagem .relogio-un b { color: var(--verde); }
+#contagem .relogio-un small { color: var(--ouro-escuro); }
+#contagem .relogio-un + .relogio-un::before { background: var(--ouro-escuro); }
+#contagem .relogio-fim { color: var(--verde); }
+
+/* 6. Comandantes: os cinco mais recentes e o retrato do sucedido, ainda coberto */
+.faixa-retratos { display: flex; align-items: center; justify-content: center; gap: 8px; width: min(100%, 460px); }
+.faixa-fotos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; flex: 5; }
+.faixa-fotos img { width: 100%; aspect-ratio: 116 / 158; object-fit: cover; clip-path: ellipse(44% 48% at 50% 50%); }
+.retrato-coberto {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 116 / 158;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(0, 0, 0, .3)), repeating-linear-gradient(90deg, #102119 0 5px, #1d3a2f 5px 9px);
+  box-shadow: 0 0 0 2px var(--ouro), 0 8px 16px -6px rgba(0, 0, 0, .6);
+}
+.retrato-coberto img { width: 62%; }
+#comandantes .nota { color: rgba(242, 236, 216, .85); }
+.botao-claro {
+  min-height: 50px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--creme);
+  color: var(--verde);
+  font: 600 12px/1 var(--f-placa);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .6);
+}
+
+/* 7. Local: mapa como cartão-postal */
+.mapa { position: relative; background: var(--creme-claro); box-shadow: 0 2px 4px rgba(29, 50, 41, .12), 0 22px 40px -20px rgba(29, 50, 41, .55); transform: rotate(-.8deg); }
+.mapa-selo { position: absolute; top: -26px; right: -10px; width: clamp(64px, 18vw, 86px) !important; transform: rotate(8deg); filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .25)); }
+#local .mapa-links a { color: var(--verde); box-shadow: inset 0 0 0 1px rgba(29, 50, 41, .45); }
+#local .endereco { color: var(--tinta); }
+
+/* 8. Confirmação: cartão de resposta */
+.papel.resposta { width: min(100%, 480px); padding: clamp(24px, 4.5svh, 40px) 22px clamp(22px, 4svh, 34px); }
+.papel.resposta .confirmar-selo { position: absolute; top: -34px; left: 50%; margin: 0 0 0 -36px; width: 72px; }
+.papel.resposta .sobrescrito { margin-top: 10px; color: var(--ouro-escuro); }
+.rodape.claro { color: rgba(242, 236, 216, .8); }
+
+/* Entrada suave ao chegar em cada página */
+.js .revela { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .9s var(--curva-saida); }
+.js .revela.visivel { opacity: 1; transform: none; }
+.mapa.revela.visivel { transform: rotate(-.8deg); }
+
+/* Celulares de tela baixa: tudo um pouco mais compacto para caber numa página */
+@media (max-height: 620px) {
+  .pg { padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: calc(100lvh - 100svh + 84px); }
+  .convite-texto.papel { padding: 20px 18px 18px; }
+  .papel-brasao { width: 38px; }
+  .convite-texto p { font-size: 15px; line-height: 1.42; }
+  .convite-evento { font-size: 18px !important; margin: 6px 0 !important; }
+  .papel.programa { padding: 12px 18px; }
+  .momento { padding: 4px 0; }
+  .momento-hora { font-size: 30px; }
+  .momento-nome { font-size: 17px; }
+  .traje-lista dd { font-size: 17px; }
+  #programacao .placa { font-size: 22px; }
+}
