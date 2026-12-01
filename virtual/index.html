@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="selo-cera.png">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add('js');</script>
@@ -49,7 +49,7 @@
 <main id="conteudo">
 
   <!-- 1. Abertura: o envelope da opção 1 virou a primeira tela -->
-  <section class="abertura" id="inicio">
+  <section class="abertura pagina" id="inicio">
     <div class="abertura-papel">
       <img class="abertura-selo-postal" src="selo-postal.png" alt="Selo com a fachada do CPOR/SP" width="207" height="164">
       <div class="abertura-texto">
@@ -63,146 +63,136 @@
       <img class="abertura-brasao" src="brasao.png" alt="Brasão do CPOR/SP" width="416" height="416">
     </div>
     <div class="abertura-faixa" aria-hidden="true"></div>
-    <a class="abertura-seguir" href="#convite" aria-label="Ler o convite">
-      <span>Ler o convite</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-    </a>
+    <button type="button" class="proxima sobre-verde" data-para="convite" aria-label="Ir para a próxima página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </button>
   </section>
 
-  <!-- 2. O convite, no recorte de arco do verso impresso -->
-  <section class="convite" id="convite" aria-labelledby="convite-titulo">
-    <article class="arco revela">
+  <!-- 2. O convite (texto oficial) -->
+  <section class="pg pg-creme pagina" id="convite" aria-labelledby="convite-titulo">
+    <div class="convite-texto">
       <h2 id="convite-titulo" class="caligrafia">Convite</h2>
-      <p class="frase">O Diretor de Educação Superior Militar,</p>
-      <p class="frase nome">General de Divisão Eduardo da <b>VEIGA</b> Cabral,</p>
-      <p class="frase">tem a honra de convidar o(a) Senhor(a) e digníssima família para a</p>
-      <p class="frase evento">Solenidade de Passagem de Comando</p>
-      <p class="frase">do Centro de Preparação de Oficiais da Reserva de São Paulo (CPOR/SP).</p>
-    </article>
+      <p>O Diretor de Educação Superior Militar, <b>General de Divisão Eduardo da VEIGA Cabral</b>, tem a honra de convidar o(a) Senhor(a) e digníssima família para a</p>
+      <p class="convite-evento">Solenidade de Passagem de Comando</p>
+      <p>do Centro de Preparação de Oficiais da Reserva de São Paulo (CPOR/SP), do <b>Coronel Frederico Vieira CABRAL Mendes</b> ao <b>Tenente Coronel Daniel RAMOS LEMOS</b>.</p>
+    </div>
+    <button type="button" class="proxima sobre-creme" data-para="passagem" aria-label="Ir para a próxima página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </button>
   </section>
 
-  <!-- 3. Assinatura: a pessoa passa o comando arrastando o selo -->
-  <section class="passagem" id="passagem" aria-labelledby="passagem-titulo">
-    <p class="sobrescrito claro">O momento</p>
-    <h2 id="passagem-titulo" class="placa">Quem entrega, quem assume</h2>
-    <div class="passagem-palco revela" id="palco">
-      <div class="oficial entrega">
+  <!-- 3. A passagem: quem entrega e quem assume -->
+  <section class="pg pg-verde pagina" id="passagem" aria-labelledby="passagem-titulo">
+    <h2 id="passagem-titulo" class="sobrescrito claro">Passagem de Comando</h2>
+    <div class="dupla">
+      <div class="oficial">
         <span class="oficial-acao">Entrega o comando</span>
         <span class="oficial-posto">Coronel</span>
         <span class="oficial-nome">Frederico Vieira <b>CABRAL</b> Mendes</span>
       </div>
-      <div class="trilho">
-        <input type="range" id="bastao" min="0" max="100" value="0" step="1"
-               aria-label="Deslize para passar o comando" aria-valuetext="Comando com o Coronel CABRAL">
-        <div class="trilho-luz" aria-hidden="true"></div>
-      </div>
-      <div class="oficial assume">
+      <img class="dupla-selo" src="selo-cera.png" alt="" width="229" height="235" loading="lazy">
+      <div class="oficial">
         <span class="oficial-acao">Assume o comando</span>
         <span class="oficial-posto">Tenente Coronel</span>
         <span class="oficial-nome">Daniel <b>RAMOS LEMOS</b></span>
       </div>
     </div>
-    <p class="passagem-instrucao" id="instrucao" aria-live="polite">Deslize o selo para passar o comando</p>
+    <button type="button" class="proxima sobre-verde" data-para="programacao" aria-label="Ir para a próxima página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </button>
   </section>
 
-  <!-- 4. Contagem regressiva em anel -->
-  <section class="contagem" id="contagem" aria-labelledby="contagem-titulo">
-    <div class="anel revela">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <circle class="anel-fundo" cx="100" cy="100" r="92"/>
-        <circle class="anel-segundos" id="anel-segundos" cx="100" cy="100" r="92"/>
-      </svg>
-      <div class="anel-miolo">
-        <span class="anel-dias" id="dias">00</span>
-        <span class="anel-rotulo" id="dias-rotulo">dias</span>
-      </div>
-    </div>
-    <p class="relogio-linha" id="relogio-linha" role="timer" aria-live="off">
-      <span id="horas">00</span><small>h</small>
-      <span id="minutos">00</span><small>min</small>
-      <span id="segundos">00</span><small>s</small>
-    </p>
-    <h2 class="contagem-legenda" id="contagem-titulo">para a Passagem de Comando</h2>
-  </section>
-
-  <!-- 5. A noite: dois momentos -->
-  <section class="noite" id="programacao" aria-labelledby="noite-titulo">
-    <p class="sobrescrito">Quinta-feira, 14 de janeiro de 2027</p>
-    <h2 id="noite-titulo" class="placa escura">A noite</h2>
+  <!-- 4. Programação e traje -->
+  <section class="pg pg-creme pagina" id="programacao" aria-labelledby="programacao-titulo">
+    <p class="sobrescrito">Quinta-feira</p>
+    <h2 id="programacao-titulo" class="placa escura">14 de janeiro de 2027</h2>
     <ol class="momentos" id="momentos"></ol>
-  </section>
-
-  <!-- 6. Traje -->
-  <section class="traje" id="traje" aria-labelledby="traje-titulo">
-    <h2 id="traje-titulo" class="caligrafia clara">Traje</h2>
-    <div class="trajes" id="trajes"></div>
-  </section>
-
-  <!-- 7. Galeria dos Antigos Comandantes, montada na página -->
-  <section class="galeria" id="comandantes" aria-labelledby="galeria-titulo">
-    <h2 id="galeria-titulo" class="caligrafia">Antigos Comandantes</h2>
-    <p class="galeria-dica">Toque em um retrato para ver de perto.</p>
-    <ol class="retratos" id="retratos"></ol>
-    <button type="button" class="ver-todos" id="ver-todos" aria-expanded="false" aria-controls="retratos">Ver todos os comandantes</button>
-    <!-- O próximo retrato da galeria: o do comandante sucedido, coberto até a solenidade -->
-    <figure class="proximo">
-      <div class="proximo-quadro" aria-hidden="true">
-        <img src="selo-cera.png" alt="" width="229" height="235" loading="lazy">
-      </div>
-      <figcaption>
-        <span class="proximo-rotulo">Retrato a ser descerrado em 14 de janeiro de 2027</span>
-        <span class="proximo-nome">Coronel Frederico Vieira <b>CABRAL</b> Mendes</span>
-      </figcaption>
-    </figure>
-  </section>
-
-  <!-- 8. Local, como um cartão-postal -->
-  <section class="local" id="local" aria-labelledby="local-titulo">
-    <h2 id="local-titulo" class="placa escura">Onde</h2>
-    <div class="postal revela">
-      <a class="postal-mapa" data-link="maps" href="#" target="_blank" rel="noopener" aria-label="Abrir o endereço do CPOR/SP no Google Maps">
-        <img src="mapa.png" alt="Mapa com a localização do CPOR/SP na Rua Alfredo Pujol, 681" width="528" height="393" loading="lazy">
-      </a>
-      <div class="postal-verso">
-        <img class="postal-selo" src="selo-postal.png" alt="" width="207" height="164" loading="lazy">
-        <p class="postal-para">Para</p>
-        <p class="postal-endereco" id="endereco"></p>
-        <p class="postal-links">
-          <a data-link="maps" href="#" target="_blank" rel="noopener">Google Maps</a>
-          <a data-link="waze" href="#" target="_blank" rel="noopener">Waze</a>
-        </p>
-      </div>
+    <div class="traje">
+      <h3 class="caligrafia traje-titulo">Traje</h3>
+      <dl class="traje-lista" id="traje"></dl>
     </div>
+    <button type="button" class="proxima sobre-creme" data-para="contagem" aria-label="Ir para a próxima página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </button>
   </section>
 
-  <!-- 9. Cartão de resposta -->
-  <section class="resposta" id="confirmar" aria-labelledby="resposta-titulo">
-    <div class="cartao-resposta revela">
-      <p class="sobrescrito">R.S.V.P.</p>
-      <h2 id="resposta-titulo" class="caligrafia">Confirme sua presença</h2>
-      <p class="resposta-prazo"><b>até 8 de janeiro</b><span id="prazo"></span></p>
-      <a class="botao-ouro" data-link="formulario" href="#" target="_blank" rel="noopener">Confirmar presença</a>
-      <p class="resposta-contatos">
-        <a data-link="whatsapp" href="#" target="_blank" rel="noopener" id="whatsapp-texto"></a>
-        <a data-link="email" href="#" id="email-texto"></a>
-      </p>
-      <img class="resposta-selo" src="selo-cera.png" alt="" width="229" height="235" loading="lazy">
-    </div>
+  <!-- 5. Contagem regressiva -->
+  <section class="pg pg-verde pagina" id="contagem" aria-labelledby="contagem-titulo">
+    <h2 id="contagem-titulo" class="sobrescrito claro">Faltam para a Passagem de Comando</h2>
+    <p class="relogio" id="relogio" role="timer" aria-live="off">
+      <span class="relogio-un"><b id="dias">00</b><small>dias</small></span>
+      <span class="relogio-un"><b id="horas">00</b><small>horas</small></span>
+      <span class="relogio-un"><b id="minutos">00</b><small>min</small></span>
+      <span class="relogio-un"><b id="segundos">00</b><small>seg</small></span>
+    </p>
+    <p class="relogio-fim" id="relogio-fim" hidden></p>
+    <button type="button" class="proxima sobre-verde" data-para="comandantes" aria-label="Ir para a próxima página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </button>
   </section>
 
-  <footer class="rodape">
-    <img src="brasao.png" alt="" width="48" height="48" loading="lazy">
-    <p>Centro de Preparação de Oficiais da Reserva de São Paulo</p>
-    <a class="link-discreto claro" href="../assets/convite-3.jpg" target="_blank" rel="noopener">Ver o convite em imagem</a>
-  </footer>
+  <!-- 6. Antigos Comandantes -->
+  <section class="pg pg-creme pagina" id="comandantes" aria-labelledby="comandantes-titulo">
+    <h2 id="comandantes-titulo" class="caligrafia">Antigos Comandantes</h2>
+    <p class="nota">O retrato do Comandante Sucedido será inaugurado às 18h30 e passará a integrar a galeria</p>
+    <div class="faixa-retratos" id="faixa-retratos" aria-hidden="true"></div>
+    <button type="button" class="botao-verde" id="ver-galeria">Ver a galeria</button>
+    <button type="button" class="proxima sobre-creme" data-para="local" aria-label="Ir para a próxima página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </button>
+  </section>
+
+  <!-- 7. Local -->
+  <section class="pg pg-verde pagina" id="local" aria-labelledby="local-titulo">
+    <h2 id="local-titulo" class="sobrescrito claro">Local</h2>
+    <p class="endereco" id="endereco"></p>
+    <a class="mapa" data-link="maps" href="#" target="_blank" rel="noopener" aria-label="Abrir o endereço do CPOR/SP no Google Maps">
+      <img src="mapa.png" alt="Mapa com a localização do CPOR/SP na Rua Alfredo Pujol, 681" width="528" height="393" loading="lazy">
+    </a>
+    <p class="mapa-links">
+      <a data-link="maps" href="#" target="_blank" rel="noopener">Google Maps</a>
+      <a data-link="waze" href="#" target="_blank" rel="noopener">Waze</a>
+    </p>
+    <button type="button" class="proxima sobre-verde" data-para="confirmar" aria-label="Ir para a próxima página">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+    </button>
+  </section>
+
+  <!-- 8. Confirmação de presença -->
+  <section class="pg pg-creme pagina" id="confirmar" aria-labelledby="confirmar-titulo">
+    <img class="confirmar-selo" src="selo-cera.png" alt="" width="229" height="235" loading="lazy">
+    <p class="sobrescrito">Confirmação de presença</p>
+    <h2 id="confirmar-titulo" class="placa escura">Até 8 de janeiro</h2>
+    <p class="prazo" id="prazo"></p>
+    <a class="botao-ouro" data-link="formulario" href="#" target="_blank" rel="noopener">Confirmar presença</a>
+    <p class="contatos">
+      <a data-link="whatsapp" href="#" target="_blank" rel="noopener" id="whatsapp-texto"></a>
+      <a data-link="email" href="#" id="email-texto"></a>
+    </p>
+    <footer class="rodape">
+      <img src="brasao.png" alt="" width="40" height="40" loading="lazy">
+      <p>Centro de Preparação de Oficiais da Reserva de São Paulo</p>
+    </footer>
+  </section>
 </main>
 
+<!-- Galeria dos Antigos Comandantes -->
+<div class="galeria" id="galeria" role="dialog" aria-modal="true" aria-labelledby="galeria-titulo" hidden>
+  <div class="galeria-topo">
+    <h2 id="galeria-titulo" class="caligrafia">Antigos Comandantes</h2>
+    <button type="button" class="fechar" id="galeria-fechar" aria-label="Fechar a galeria">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <ol class="retratos" id="retratos"></ol>
+</div>
+
 <!-- Retrato ampliado -->
-<dialog class="ampliado" id="ampliado" aria-labelledby="ampliado-nome">
-  <button type="button" class="ampliado-fechar" id="ampliado-fechar" aria-label="Fechar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+<div class="ampliado" id="ampliado" role="dialog" aria-modal="true" aria-labelledby="ampliado-nome" hidden>
+  <button type="button" class="fechar" id="ampliado-fechar" aria-label="Fechar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
   </button>
-  <figure class="ampliado-figura">
+  <figure>
     <img id="ampliado-img" src="" alt="" width="116" height="158">
     <figcaption>
       <span class="ampliado-posto" id="ampliado-posto"></span>
@@ -211,18 +201,11 @@
     </figcaption>
   </figure>
   <div class="ampliado-nav">
-    <button type="button" id="ampliado-ant" aria-label="Comandante anterior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
+    <button type="button" id="ampliado-ant" aria-label="Comandante anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <span id="ampliado-pos" aria-live="polite"></span>
-    <button type="button" id="ampliado-prox" aria-label="Próximo comandante">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
+    <button type="button" id="ampliado-prox" aria-label="Próximo comandante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
-</dialog>
-
-<!-- Botão de resposta que acompanha a rolagem -->
-<a class="flutuante" id="flutuante" data-link="formulario" href="#" target="_blank" rel="noopener">Confirmar presença</a>
+</div>
 
 <script src="script.js"></script>
 </body>

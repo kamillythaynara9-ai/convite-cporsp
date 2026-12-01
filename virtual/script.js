@@ -1,4 +1,4 @@
-/* Passagem de Comando · CPOR/SP — convite virtual
+/* Passagem de Comando · CPOR/SP — convite virtual em páginas
    Todo o conteúdo que pode mudar fica aqui em cima. */
 
 const CONVITE = {
@@ -92,9 +92,8 @@ const CONVITE = {
   $("#email-texto").textContent = CONVITE.email;
   $("#whatsapp-texto").textContent = "WhatsApp " + CONVITE.whatsappTexto;
 
-  /* ---------- Capa fechada: abrir o convite ---------- */
-  const capa = $("#capa");
-  const main = $("#conteudo");
+  /* ---------- Abertura: a capa fechada abre em duas folhas ---------- */
+  const capa = $("#capa"), main = $("#conteudo");
   document.body.classList.add("fechado");
   main.setAttribute("inert", "");
   let aberto = false;
@@ -102,91 +101,46 @@ const CONVITE = {
     if (aberto) return;
     aberto = true;
     window.scrollTo(0, 0);
-    // o conteúdo aparece por trás enquanto as folhas abrem
     document.body.classList.remove("fechado");
     document.body.classList.add("aberto");
     document.body.style.overflow = "hidden";
     capa.classList.add("abrindo");
     const [t1, t2] = calmo ? [150, 350] : [1450, 1850];
-    setTimeout(() => {
-      document.body.style.overflow = "";
-      main.removeAttribute("inert");
-      capa.classList.add("some");
-    }, t1);
+    setTimeout(() => { document.body.style.overflow = ""; main.removeAttribute("inert"); capa.classList.add("some"); }, t1);
     setTimeout(() => { capa.hidden = true; }, t2);
   }
   $("#abrir").addEventListener("click", abrir);
   capa.addEventListener("click", e => { if (e.target.closest(".folha")) abrir(); });
 
-  /* ---------- A noite ---------- */
+  /* ---------- Setas: cada uma leva à página seguinte ---------- */
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".proxima");
+    if (!b) return;
+    const alvo = document.getElementById(b.dataset.para);
+    if (alvo) alvo.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
+  });
+
+  /* ---------- Programação e traje ---------- */
   $("#momentos").innerHTML = CONVITE.momentos.map(m => `
-    <li class="momento revela">
-      <span class="momento-hora">${m.hora}</span>
-      <span class="momento-nome">${m.nome}<em>${m.detalhe}</em></span>
-    </li>`).join("");
+    <li class="momento"><span class="momento-hora">${m.hora}</span><span class="momento-nome">${m.nome}<em>${m.detalhe}</em></span></li>`).join("");
+  $("#traje").innerHTML = CONVITE.traje.map(([quem, qual]) => `<div><dt>${quem}</dt><dd>${qual}</dd></div>`).join("");
 
-  /* ---------- Traje ---------- */
-  const icBotao = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="16" stroke-opacity=".5"/><path d="M24 13.5l3 6.4 7 .8-5.2 4.8 1.4 6.9L24 29l-6.2 3.4 1.4-6.9-5.2-4.8 7-.8z" fill="currentColor" fill-opacity=".18"/></svg>';
-  $("#trajes").innerHTML = CONVITE.traje.map(([quem, qual]) => `
-    <div class="etiqueta revela">${icBotao}<span><span class="etiqueta-quem">${quem}</span><span class="etiqueta-qual">${qual}</span></span></div>`).join("");
-
-  /* ---------- Passar o comando ---------- */
-  const bastao = $("#bastao"), palco = $("#palco"), instrucao = $("#instrucao");
-  let passado = false;
-  function atualizarBastao() {
-    const v = Number(bastao.value);
-    palco.style.setProperty("--v", v);
-    const agora = v >= 96;
-    if (agora !== passado) {
-      passado = agora;
-      palco.classList.toggle("passado", passado);
-      document.getElementById("passagem").classList.toggle("passado", passado);
-      instrucao.textContent = passado
-        ? "O comando passa ao Tenente Coronel RAMOS LEMOS em 14 de janeiro de 2027."
-        : "Deslize o selo para passar o comando";
-      bastao.setAttribute("aria-valuetext", passado ? "Comando com o Tenente Coronel RAMOS LEMOS" : "Comando com o Coronel CABRAL");
-      if (passado && navigator.vibrate) { try { navigator.vibrate(30); } catch (e) {} }
-    }
-  }
-  function soltarBastao() {
-    if (passado) { bastao.value = 100; atualizarBastao(); return; }
-    // volta devagar para o início se não chegou ao fim
-    const ini = Number(bastao.value), t0 = performance.now();
-    if (!ini) return;
-    (function voltar(t) {
-      const p = Math.min(1, (t - t0) / 380);
-      bastao.value = Math.round(ini * (1 - (1 - Math.pow(1 - p, 3))));
-      atualizarBastao();
-      if (p < 1) requestAnimationFrame(voltar);
-    })(t0);
-  }
-  bastao.addEventListener("input", atualizarBastao);
-  bastao.addEventListener("change", soltarBastao);
-  bastao.addEventListener("pointerup", soltarBastao);
-  bastao.addEventListener("touchend", soltarBastao);
-  atualizarBastao();
-
-  /* ---------- Contagem em anel ---------- */
+  /* ---------- Contagem regressiva ---------- */
   const alvo = new Date(CONVITE.solenidade).getTime();
-  const elDias = $("#dias"), elRotulo = $("#dias-rotulo"), anel = $("#anel-segundos");
-  const elH = $("#horas"), elM = $("#minutos"), elS = $("#segundos"), legenda = $("#contagem-titulo");
-  const CIRC = 2 * Math.PI * 92;
+  const campos = { d: $("#dias"), h: $("#horas"), m: $("#minutos"), s: $("#segundos") };
   function tique() {
     const r = Math.floor((alvo - Date.now()) / 1000);
     if (r <= 0) {
       const hoje = new Date().toDateString() === new Date(alvo).toDateString();
-      elDias.textContent = hoje ? "Hoje" : "✓";
-      elRotulo.textContent = hoje ? "é o dia" : "realizada";
-      $("#relogio-linha").hidden = true;
-      legenda.textContent = hoje ? "A Passagem de Comando é hoje, às 19h." : "Obrigado por fazer parte deste momento.";
-      anel.style.strokeDashoffset = 0;
+      $("#relogio").hidden = true;
+      $("#relogio-fim").hidden = false;
+      $("#relogio-fim").textContent = hoje ? "É hoje" : "Realizada";
       return false;
     }
-    const d = Math.floor(r / 86400), h = Math.floor(r % 86400 / 3600), m = Math.floor(r % 3600 / 60), s = r % 60;
-    elDias.textContent = d;
-    elRotulo.textContent = d === 1 ? "dia" : "dias";
-    elH.textContent = dois(h); elM.textContent = dois(m); elS.textContent = dois(s);
-    anel.style.strokeDashoffset = (CIRC * (s / 60)).toFixed(1);
+    campos.d.textContent = dois(Math.floor(r / 86400));
+    campos.h.textContent = dois(Math.floor(r % 86400 / 3600));
+    campos.m.textContent = dois(Math.floor(r % 3600 / 60));
+    campos.s.textContent = dois(r % 60);
     return true;
   }
   if (tique()) { const id = setInterval(() => { if (!tique()) clearInterval(id); }, 1000); }
@@ -195,87 +149,62 @@ const CONVITE = {
   (function () {
     const ms = new Date(CONVITE.prazoConfirmacao).getTime() - Date.now();
     const dias = Math.ceil(ms / 86400000);
-    $("#prazo").textContent = ms < 0 ? "O prazo terminou. Em caso de dúvida, fale com a Comunicação Social."
-      : dias <= 1 ? "Hoje é o último dia para confirmar."
-      : "faltam " + dias + " dias";
+    $("#prazo").textContent = ms < 0 ? "O prazo terminou. Em caso de dúvida, fale com a Comunicação Social"
+      : dias <= 1 ? "Hoje é o último dia para confirmar"
+      : "Faltam " + dias + " dias";
   })();
 
-  /* ---------- Galeria dos Antigos Comandantes ---------- */
-  const lista = $("#retratos"), verTodos = $("#ver-todos");
+  /* ---------- Antigos Comandantes ---------- */
+  const total = CONVITE.comandantes.length;
   const foto = i => "comandantes/" + dois(i + 1) + ".jpg";
-  lista.innerHTML = CONVITE.comandantes.map(([posto, nome, anos], i) => `
-    <li class="retrato">
-      <button type="button" data-i="${i}" aria-label="Ampliar retrato: ${posto} ${nome}, ${anos}">
-        <img src="${foto(i)}" alt="" width="116" height="158" loading="lazy">
-        <span class="retrato-posto">${posto}</span>
-        <span class="retrato-nome">${nome}</span>
-        <span class="retrato-anos">${anos}</span>
-      </button>
-    </li>`).join("");
-  lista.classList.add("recolhido");
-  verTodos.textContent = "Ver todos os " + CONVITE.comandantes.length + " comandantes";
-  verTodos.addEventListener("click", () => {
-    const abrir = lista.classList.toggle("recolhido") === false;
-    verTodos.setAttribute("aria-expanded", abrir);
-    verTodos.textContent = abrir ? "Mostrar menos" : "Ver todos os " + CONVITE.comandantes.length + " comandantes";
-    if (!abrir) lista.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "start" });
-  });
+  // os cinco mais recentes na página; a galeria completa abre por cima
+  $("#faixa-retratos").innerHTML = [5, 4, 3, 2, 1].map(k => `<img src="${foto(total - k)}" alt="" width="116" height="158" loading="lazy">`).join("");
+  $("#ver-galeria").textContent = "Ver os " + total + " comandantes";
+  $("#retratos").innerHTML = CONVITE.comandantes.map(([posto, nome, anos], i) => `
+    <li><button type="button" data-i="${i}" aria-label="Ampliar retrato: ${posto} ${nome}, ${anos}">
+      <img src="${foto(i)}" alt="" width="116" height="158" loading="lazy">
+      <span class="retrato-posto">${posto}</span><span class="retrato-nome">${nome}</span><span class="retrato-anos">${anos}</span>
+    </button></li>`).join("");
 
-  const dlg = $("#ampliado");
+  const galeria = $("#galeria"), ampliado = $("#ampliado");
   let atual = 0, origem = null;
+  const travar = on => { document.body.style.overflow = on ? "hidden" : ""; };
+  $("#ver-galeria").addEventListener("click", () => { galeria.hidden = false; galeria.scrollTop = 0; travar(true); $("#galeria-fechar").focus(); });
+  $("#galeria-fechar").addEventListener("click", () => { galeria.hidden = true; travar(false); $("#ver-galeria").focus(); });
   function mostrar(i) {
-    atual = (i + CONVITE.comandantes.length) % CONVITE.comandantes.length;
+    atual = (i + total) % total;
     const [posto, nome, anos] = CONVITE.comandantes[atual];
-    const img = $("#ampliado-img");
-    img.src = foto(atual); img.alt = "Retrato do " + posto + " " + nome;
-    $("#ampliado-posto").textContent = posto;
-    $("#ampliado-nome").textContent = nome;
-    $("#ampliado-anos").textContent = anos;
-    $("#ampliado-pos").textContent = (atual + 1) + " de " + CONVITE.comandantes.length;
+    const img = $("#ampliado-img"); img.src = foto(atual); img.alt = "Retrato do " + posto + " " + nome;
+    $("#ampliado-posto").textContent = posto; $("#ampliado-nome").textContent = nome; $("#ampliado-anos").textContent = anos;
+    $("#ampliado-pos").textContent = (atual + 1) + " de " + total;
   }
-  lista.addEventListener("click", e => {
-    const b = e.target.closest("button[data-i]");
-    if (!b) return;
-    origem = b;
-    mostrar(Number(b.dataset.i));
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  $("#retratos").addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]"); if (!b) return;
+    origem = b; mostrar(+b.dataset.i); ampliado.hidden = false; $("#ampliado-fechar").focus();
   });
-  const fechar = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
-  dlg.addEventListener("close", () => { if (origem) origem.focus({ preventScroll: true }); });
-  $("#ampliado-fechar").addEventListener("click", fechar);
+  const fecharAmpliado = () => { ampliado.hidden = true; if (origem) origem.focus(); };
+  $("#ampliado-fechar").addEventListener("click", fecharAmpliado);
   $("#ampliado-ant").addEventListener("click", () => mostrar(atual - 1));
   $("#ampliado-prox").addEventListener("click", () => mostrar(atual + 1));
-  dlg.addEventListener("click", e => { if (e.target === dlg) fechar(); });
-  dlg.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") mostrar(atual - 1);
-    if (e.key === "ArrowRight") mostrar(atual + 1);
+  ampliado.addEventListener("click", e => { if (e.target === ampliado) fecharAmpliado(); });
+  document.addEventListener("keydown", e => {
+    if (!ampliado.hidden) {
+      if (e.key === "Escape") fecharAmpliado();
+      if (e.key === "ArrowLeft") mostrar(atual - 1);
+      if (e.key === "ArrowRight") mostrar(atual + 1);
+    } else if (!galeria.hidden && e.key === "Escape") { galeria.hidden = true; travar(false); }
   });
-  // deslizar o dedo para o lado troca de comandante
   let x0 = null;
-  dlg.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-  dlg.addEventListener("touchend", e => {
+  ampliado.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  ampliado.addEventListener("touchend", e => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0; x0 = null;
     if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
   });
 
-  /* ---------- Entradas ao rolar ---------- */
-  const alvos = $$(".revela");
-  if ("IntersectionObserver" in window && !calmo) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); }
-    }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
-    alvos.forEach(a => io.observe(a));
-  } else {
-    alvos.forEach(a => a.classList.add("visivel"));
-  }
-
-  /* ---------- Botão flutuante de resposta ---------- */
-  const flut = $("#flutuante"), abertura = $("#inicio"), resposta = $("#confirmar");
-  let passouAbertura = false, vendoResposta = false;
-  const atualizarFlut = () => flut.classList.toggle("visivel", passouAbertura && !vendoResposta);
+  /* ---------- Selo da confirmação: só quando se chega à última página ---------- */
+  const conf = $("#confirmar");
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([e]) => { passouAbertura = !e.isIntersecting; atualizarFlut(); }, { threshold: .05 }).observe(abertura);
-    new IntersectionObserver(([e]) => { vendoResposta = e.isIntersecting; atualizarFlut(); }, { threshold: .15 }).observe(resposta);
-  }
+    new IntersectionObserver(([e]) => conf.classList.toggle("chegou", e.intersectionRatio > .55), { threshold: [0, .55, 1] }).observe(conf);
+  } else { conf.classList.add("chegou"); }
 })();
