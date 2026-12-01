@@ -17,7 +17,7 @@
     color: var(--creme);
     font-family: "Cormorant Garamond", Georgia, serif;
   }
-  main { max-width: 1320px; margin: 0 auto; padding: 40px 16px 64px; }
+  main { max-width: 1760px; margin: 0 auto; padding: 32px 20px 56px; }
   h1 {
     margin: 0 0 8px;
     text-align: center;
@@ -27,16 +27,10 @@
     text-transform: uppercase;
   }
   .dica { margin: 0 0 40px; text-align: center; font-size: 18px; color: rgba(242, 236, 216, .75); }
-  #opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 32px; }
-  /* cada opção num quadro próprio, para não confundir uma com a outra */
-  .opcao {
-    margin: 0;
-    padding: 18px 16px 16px;
-    border-radius: 14px;
-    background: rgba(242, 236, 216, .06);
-    box-shadow: inset 0 0 0 1px rgba(179, 154, 98, .35);
-  }
-  .opcao-topo { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+  #opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; }
+  .opcao { margin: 0; }
+  .opcao a { display: block; color: inherit; text-decoration: none; }
+  .nome { margin: 0 0 10px; }
   .nome { margin: 0; font-weight: 600; font-size: 15px; letter-spacing: .18em; text-transform: uppercase; }
   .nota { margin: 2px 0 0; font-size: 16px; line-height: 1.3; min-height: 2.6em; color: rgba(242, 236, 216, .75); }
   .abrir {
@@ -54,7 +48,9 @@
     text-decoration: none;
     white-space: nowrap;
   }
-  .paginas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .paginas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .opcao a:hover img { filter: brightness(1.06); }
+  .opcao a:focus-visible { outline: 2px solid var(--dourado); outline-offset: 6px; border-radius: 4px; }
   .pagina { margin: 0; }
   .pagina button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
   .pagina img {
@@ -115,27 +111,9 @@
 <body>
 <main>
   <h1>Convite CPOR/SP · Opções de convite</h1>
-  <p class="dica">Toque em uma página para ver de perto</p>
+  <p class="dica">Toque no convite para abrir</p>
   <div id="opcoes"></div>
 </main>
-
-<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Página ampliada" hidden>
-  <div class="visor-barra visor-fechar">
-    <button type="button" id="fechar" aria-label="Fechar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-  </div>
-  <img id="visor-img" src="" alt="">
-  <div class="visor-barra">
-    <button type="button" id="anterior" aria-label="Página anterior">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <span class="visor-legenda" id="visor-legenda"></span>
-    <button type="button" id="proxima" aria-label="Próxima página">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
-  </div>
-</div>
 
 <script>
   // Cada opção: página interativa, nota e as três páginas (capa, frente, verso)
@@ -153,57 +131,17 @@
   const lista = document.getElementById("opcoes");
   lista.innerHTML = OPCOES.map(([pagina, nota, ...imgs], i) => `
     <section class="opcao" aria-labelledby="opcao-${i + 1}">
-      <div class="opcao-topo">
-        <div>
-          <h2 class="nome" id="opcao-${i + 1}">Opção ${i + 1}</h2>
-          <p class="nota">${nota}</p>
-        </div>
-        <a class="abrir" href="${pagina}">Abrir convite</a>
-      </div>
-      <div class="paginas">
-        ${imgs.map((src, k) => `
-          <figure class="pagina">
-            <button type="button" data-o="${i}" data-p="${k}" aria-label="Ampliar ${NOMES[k].toLowerCase()} da opção ${i + 1}">
+      <h2 class="nome" id="opcao-${i + 1}">Opção ${i + 1}</h2>
+      <a href="${pagina}" aria-label="Abrir o convite da opção ${i + 1}">
+        <div class="paginas">
+          ${imgs.map((src, k) => `
+            <figure class="pagina">
               <img src="${src}" alt="" width="1240" height="1748" loading="lazy">
-            </button>
-            <figcaption>${NOMES[k]}</figcaption>
-          </figure>`).join("")}
-      </div>
+              <figcaption>${NOMES[k]}</figcaption>
+            </figure>`).join("")}
+        </div>
+      </a>
     </section>`).join("");
-
-  const visor = document.getElementById("visor"), img = document.getElementById("visor-img"), legenda = document.getElementById("visor-legenda");
-  let o = 0, p = 0, origem = null;
-  function mostrar() {
-    img.src = OPCOES[o][2 + p];
-    img.alt = NOMES[p] + " da opção " + (o + 1);
-    legenda.textContent = "Opção " + (o + 1) + " · " + NOMES[p];
-  }
-  lista.addEventListener("click", e => {
-    const b = e.target.closest("button[data-o]");
-    if (!b) return;
-    origem = b; o = +b.dataset.o; p = +b.dataset.p;
-    mostrar(); visor.hidden = false; document.body.style.overflow = "hidden";
-    document.getElementById("fechar").focus();
-  });
-  function fechar() { visor.hidden = true; document.body.style.overflow = ""; if (origem) origem.focus(); }
-  const passar = d => { p = (p + d + 3) % 3; mostrar(); };
-  document.getElementById("fechar").addEventListener("click", fechar);
-  document.getElementById("anterior").addEventListener("click", () => passar(-1));
-  document.getElementById("proxima").addEventListener("click", () => passar(1));
-  visor.addEventListener("click", e => { if (e.target === visor) fechar(); });
-  document.addEventListener("keydown", e => {
-    if (visor.hidden) return;
-    if (e.key === "Escape") fechar();
-    if (e.key === "ArrowLeft") passar(-1);
-    if (e.key === "ArrowRight") passar(1);
-  });
-  let x0 = null;
-  visor.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-  visor.addEventListener("touchend", e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 50) passar(dx < 0 ? 1 : -1);
-  });
 </script>
 </body>
 </html>
