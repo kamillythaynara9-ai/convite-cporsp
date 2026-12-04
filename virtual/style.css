@@ -1044,3 +1044,4 @@ a { color: inherit; }
 .ampliado-nav svg { width: 22px; height: 22px; }
 .ampliado-nav span { font: 600 11px/1 var(--fonte-texto); letter-spacing: .16em; }
 @media (min-width: 820px) { .retratos { grid-template-columns: repeat(6, 1fr); } }
+.mensagem-texto strong { font-weight: 600; letter-spacing: .01em; }
